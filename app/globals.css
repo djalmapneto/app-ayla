@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply font-body text-slate-800;
+  background: linear-gradient(135deg, #fff8e7 0%, #fff0f5 50%, #f0f4ff 100%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-title;
+}
+
+/* anel circular de progresso */
+.ring-progress {
+  --size: 96px;
+  --thickness: 10px;
+  --pct: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 9999px;
+  background:
+    conic-gradient(
+      #764ba2 calc(var(--pct) * 1%),
+      rgba(118, 75, 162, 0.15) 0
+    );
+  display: grid;
+  place-items: center;
+}
+.ring-progress::before {
+  content: "";
+  width: calc(var(--size) - var(--thickness) * 2);
+  height: calc(var(--size) - var(--thickness) * 2);
+  background: white;
+  border-radius: 9999px;
+  grid-area: 1 / 1;
+}
+.ring-progress > * {
+  grid-area: 1 / 1;
+  z-index: 1;
+}
+
+/* scrollbar suave */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 75, 162, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* desabilitar zoom em inputs no iOS */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
